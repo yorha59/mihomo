@@ -62,6 +62,21 @@ func (sd *Dispatcher) forceSniff(metadata *C.Metadata) bool {
 	return false
 }
 
+// TCPRouteImpact reports which metadata may change after reading the stream.
+func (sd *Dispatcher) TCPRouteImpact(metadata *C.Metadata) (host, destination bool) {
+	if !sd.Enable() || !sd.shouldOverride(metadata) {
+		return false, false
+	}
+	for current, config := range sd.sniffers {
+		network := current.SupportNetwork()
+		if (network == C.TCP || network == C.ALLNet) && current.SupportPort(metadata.DstPort) {
+			host = true
+			destination = destination || config.OverrideDest
+		}
+	}
+	return host, destination
+}
+
 // UDPSniff is called when a UDP NAT is created and passed the first initialization packet.
 // It may return a wrapped packetSender if the sniffer process needs to wait for multiple packets.
 // This function must be non-blocking, and any blocking operations should be done in the wrapped packetSender.

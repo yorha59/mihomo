@@ -152,3 +152,6 @@ require (
 
 // for https://github.com/golang/protobuf/issues/1704
 replace google.golang.org/protobuf => github.com/metacubex/protobuf-go v0.0.0-20260306035419-7ceee0674686
+
+// Review build for the companion TUN patch.
+replace github.com/metacubex/sing-tun => github.com/yorha59/sing-tun v0.4.22-0.20261214030436-4ea298cee6a3
