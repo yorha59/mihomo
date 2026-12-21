@@ -3,6 +3,7 @@ package outbound
 import (
 	"context"
 	"fmt"
+	"net/netip"
 
 	"github.com/metacubex/mihomo/component/dialer"
 	"github.com/metacubex/mihomo/component/loopback"
@@ -32,6 +33,10 @@ func (d *Direct) DialContext(ctx context.Context, metadata *C.Metadata) (C.Conn,
 		return nil, err
 	}
 	return d.loopBack.NewConn(NewConn(c, d)), nil
+}
+
+func (d *Direct) IPv6RouteUnavailable(destination netip.Addr) bool {
+	return dialer.IPv6RouteUnavailable(destination, d.DialOptions()...)
 }
 
 // ListenPacketContext implements C.ProxyAdapter
