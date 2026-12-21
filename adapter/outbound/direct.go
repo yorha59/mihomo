@@ -3,6 +3,7 @@ package outbound
 import (
 	"context"
 	"fmt"
+	"net/netip"
 
 	"github.com/metacubex/mihomo/component/dialer"
 	"github.com/metacubex/mihomo/component/loopback"
